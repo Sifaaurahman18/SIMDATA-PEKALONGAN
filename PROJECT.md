@@ -95,9 +95,9 @@ _Terakhir diperbarui: 2026-12-07_
 
 - [x] Checkpoint 1: kerangka repo, `/health`, Vite + Tailwind, commit awal
 - [x] Checkpoint 2: PROJECT.md
-- [ ] Checkpoint 3: design system + `/styleguide`
-- [ ] Checkpoint 4: cek portal → `docs/temuan-portal.md`
-- [ ] **Berikutnya**: putuskan strategi Tahap 1 (pengambilan data) berdasarkan temuan portal
+- [x] Checkpoint 3: design system + `/styleguide` (`docs/DESIGN.md`)
+- [x] Checkpoint 4: skrip cek portal dibuat. **Portal tidak terjangkau** (timeout) → `docs/temuan-portal.md`
+- [ ] **Berikutnya**: pastikan akses portal (browser, data seluler, ulang saat jam kerja), lalu pilih strategi Tahap 1 (A/B/C)
 
 ## 10. Log Keputusan
 
@@ -109,3 +109,4 @@ _Terakhir diperbarui: 2026-12-07_
 | 2026-12-07 | Tailwind CSS v4 (token di `@theme` dalam CSS) | Versi terbaru; satu sumber token sekaligus menjadi CSS variables |
 | 2026-12-07 | Lint TS memakai `oxlint` bawaan template Vite, bukan ESLint | Lebih ringan dan cepat, aturan kompatibel ESLint. Bisa diganti jika pembimbing mewajibkan ESLint |
 | 2026-12-07 | Root repo = folder `SIMDATA Pekalongan/` | Folder sudah terbuka di VS Code, tidak perlu subfolder tambahan |
+| 2026-12-07 | Tahap 1 ditunda sampai akses portal jelas | Portal tidak menjawab (port 80/443, ping) pada 2 percobaan; status CKAN belum diketahui |
