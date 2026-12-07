@@ -1,1 +1,136 @@
 @import "tailwindcss";
+
+/*
+ * Design token SIMDATA Pekalongan — satu-satunya sumber warna, huruf, radius, dan bayangan.
+ * Palet bawaan Tailwind sengaja direset (`initial`) sehingga kelas seperti `bg-purple-500`
+ * tidak tersedia. Aturan pemakaian: docs/DESIGN.md.
+ */
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Identitas */
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #12315a;
+  --color-navy-700: #1a4480;
+
+  /* Primer */
+  --color-primary-700: #174a8b;
+  --color-primary-600: #1f5aa6;
+  --color-primary-500: #2f73c4;
+  --color-primary-100: #dce8f7;
+  --color-primary-50: #eef4fb;
+
+  /* Netral */
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-strong: #64748b; /* garis tepi kontrol formulir, ≥3:1 */
+  --color-fg: #0f172a;
+  --color-fg-secondary: #475569;
+  --color-fg-muted: #64748b; /* hanya di atas surface putih */
+
+  /* Status */
+  --color-success-fg: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-warning-fg: #b45309;
+  --color-warning-bg: #fef3c7;
+  --color-danger-fg: #b91c1c;
+  --color-danger-bg: #fee2e2;
+  --color-danger-hover: #991b1b;
+  --color-neutral-fg: #475569;
+  --color-neutral-bg: #e2e8f0;
+
+  /* Grafik kategorikal (maks. 5 seri) */
+  --color-chart-1: #1f5aa6;
+  --color-chart-2: #0f8b8d;
+  --color-chart-3: #d99a0b;
+  --color-chart-4: #d1603d;
+  --color-chart-5: #64748b;
+
+  /* Grafik berurutan: rampa biru */
+  --color-seq-1: #eef4fb;
+  --color-seq-2: #b9d0ec;
+  --color-seq-3: #6f9fd6;
+  --color-seq-4: #2f73c4;
+  --color-seq-5: #174a8b;
+  --color-seq-6: #0b1f3a;
+
+  /* Tipografi */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-xs: 0.75rem; /* 12 */
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem; /* 14 */
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem; /* 16 */
+  --text-base--line-height: 1.5;
+  --text-lg: 1.25rem; /* 20 */
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.5rem; /* 24 */
+  --text-xl--line-height: 1.5;
+  --text-2xl: 1.875rem; /* 30 */
+  --text-2xl--line-height: 1.5;
+
+  /* Radius: maks. 8px, kecuali pil */
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Bayangan: hanya satu, sangat tipis */
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.06);
+
+  /* Tata letak */
+  --container-content: 1280px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
