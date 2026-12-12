@@ -1,16 +1,18 @@
-# Design System SIMDATA Pekalongan (v0.1)
+# Design System SIMDATA Pekalongan (v0.2)
 
 Contoh hidup: jalankan `npm run dev` di `frontend/`, lalu buka http://localhost:5173/styleguide.
 
 ## 1. Arah visual
 
-Alat kerja profesional yang tenang, bersih, dan padat informasi. Acuan: IBM Carbon (tabel dan
-dashboard data), GOV.UK Design System (kejelasan, aksesibilitas), Linear dan Stripe Dashboard
-(kerapian, hierarki).
+Bersih, hangat, dan ramah, dengan kartu putih bersudut lembut di atas latar krem muda.
+Acuan (v0.2, 2026-12-08): landing page agensi bernuansa oranye (hero besar, tombol pil dengan
+lingkaran panah, strip statistik) dan dashboard "kartu membulat" (navigasi pil, angka besar,
+grafik batang membulat). Palet: **Sunset** (#EA6113, #F88F22, #FBB931, #FFE3B3).
 
-**Dilarang:** gradien ungu/pink/pelangi, glassmorphism, blur latar, bayangan tebal, radius
->8px (kecuali badge pil), emoji sebagai ikon, ikon dekoratif besar di setiap kartu, semua teks
-rata tengah, lorem ipsum, animasi berlebihan.
+**Dilarang:** gradien ungu/pink/pelangi, glassmorphism, blur latar, bayangan tebal, emoji
+sebagai ikon, semua teks rata tengah, lorem ipsum, animasi berlebihan. Gradien hanya boleh
+memakai rampa Sunset (`accent-300` → `accent-400` → `primary-500`) dan hanya untuk bentuk
+dekoratif yang **tidak** berada di belakang teks.
 
 ## 2. Sumber token
 
@@ -28,21 +30,27 @@ Setiap token sekaligus menjadi CSS variable (`--color-primary-600`) dan kelas Ta
 
 | Token | Hex | Pemakaian |
 |---|---|---|
-| `navy-900` | #0B1F3A | Latar sidebar |
-| `navy-800` | #12315A | Hover dan item aktif di sidebar |
-| `navy-700` | #1A4480 | Logo/brand mark |
-| `primary-700` | #174A8B | Hover tombol primary |
-| `primary-600` | #1F5AA6 | Tombol primary, tautan, elemen aktif |
-| `primary-500` | #2F73C4 | Cincin fokus |
-| `primary-100` | #DCE8F7 | Teks item sidebar yang tidak aktif |
-| `primary-50` | #EEF4FB | Latar baris terpilih/hover, hover tombol secondary/ghost |
-| `bg` | #F6F8FB | Latar halaman, baris zebra |
-| `surface` | #FFFFFF | Kartu, tabel, input |
-| `border` | #E2E8F0 | Garis pemisah dekoratif |
-| `border-strong` | #64748B | Garis tepi input/select/tombol secondary (≥3:1) |
-| `fg` | #0F172A | Teks utama |
-| `fg-secondary` | #475569 | Teks sekunder, label |
-| `fg-muted` | #64748B | Teks redup. **Hanya di atas `surface` putih** |
+| `ink-900` | #1C1410 | Latar gelap hangat: footer, panel autentikasi |
+| `ink-800` | #2E211A | Elemen di atas panel gelap |
+| `ink-700` | #EA6113 | Warna merek (grafis) |
+| `accent-400` | #F88F22 | Dekoratif saja (gradien, bentuk). **Bukan teks** |
+| `accent-300` | #FBB931 | Dekoratif saja. **Bukan teks** |
+| `primary-700` | #9A3412 | Hover tombol primary, teks di atas `primary-50` |
+| `primary-600` | #C2410C | Tombol primary, tautan, item sidebar aktif |
+| `primary-500` | #EA6113 | Warna merek Sunset: cincin fokus, batang grafik, aksen di panel gelap. **Teks putih di atasnya hanya untuk teks ≥24px** (3,38:1) |
+| `primary-100` | #FFE3B3 | Batang grafik pasif, teks sekunder di panel gelap |
+| `primary-50` | #FFF4EA | Latar ikon, hover tombol secondary/ghost, baris terpilih |
+| `bg` | #FAF7F4 | Latar halaman (krem muda) |
+| `surface` | #FFFFFF | Kartu, tabel, input, sidebar |
+| `border` | #EDE7E1 | Garis pemisah dekoratif |
+| `border-strong` | #78716C | Garis tepi input/select/tombol secondary (≥3:1) |
+| `fg` | #1C1410 | Teks utama |
+| `fg-secondary` | #57534E | Teks sekunder, label |
+| `fg-muted` | #78716C | Teks redup. **Hanya di atas `surface` putih** |
+
+Kenapa tombol memakai `primary-600` (#C2410C), bukan #EA6113 asli: teks putih di atas #EA6113
+hanya 3,38:1, gagal WCAG AA untuk teks tombol 14px. #C2410C memberi 5,18:1 dan masih terbaca
+sebagai oranye Sunset.
 
 **Status.** Selalu tampil sebagai teks, ikon, dan warna sekaligus (komponen `StatusBadge`).
 
@@ -57,61 +65,47 @@ Hijau dipakai hemat, hanya sebagai penanda kondisi sehat. Tombol danger memakai 
 sebagai latar, dengan hover `danger-hover` (#991B1B).
 
 **Grafik.**
-- Kategorikal (aman untuk buta warna, maks. 5 seri): `chart-1` #1F5AA6, `chart-2` #0F8B8D,
-  `chart-3` #D99A0B, `chart-4` #D1603D, `chart-5` #64748B.
-- Berurutan: `seq-1` #EEF4FB → `seq-2` #B9D0EC → `seq-3` #6F9FD6 → `seq-4` #2F73C4 →
-  `seq-5` #174A8B → `seq-6` #0B1F3A.
+- Kategorikal (maks. 5 seri): `chart-1` #EA6113, `chart-2` #0F8B8D, `chart-3` #FBB931,
+  `chart-4` #1F5AA6, `chart-5` #78716C.
+- Berurutan: `seq-1` #FFF4EA → `seq-2` #FFE3B3 → `seq-3` #FBB931 → `seq-4` #F88F22 →
+  `seq-5` #EA6113 → `seq-6` #9A3412.
+- Oranye primer berdekatan dengan kuning status "Menunggu", jadi status **wajib** tetap memakai
+  `StatusBadge` (teks + ikon + warna), jangan hanya warna.
 - Gridline `border`, label sumbu `fg-muted`, tanpa efek 3D. Beri label langsung atau legenda
   teks. Warna seri tidak boleh menjadi satu-satunya pembeda.
 
 ## 4. Rasio kontras (WCAG 2.1 AA)
 
-Dihitung dengan rumus luminans relatif WCAG. Halaman `/styleguide` menghitung ulang rasio ini
-langsung dari token, sehingga perubahan token akan langsung terlihat di sana.
-Batas: **4,5:1** untuk teks, **3:1** untuk elemen grafis (garis tepi kontrol, cincin fokus).
+Halaman `/styleguide` menghitung ulang semua rasio langsung dari token. Batas: **4,5:1** untuk
+teks, **3:1** untuk elemen grafis dan teks besar (≥24px, atau ≥18,5px tebal).
 
 | Teks / latar | Rasio | Hasil |
 |---|---|---|
-| `fg` / `surface` | 17,85:1 | Lolos |
-| `fg` / `bg` | 16,78:1 | Lolos |
-| `fg` / `primary-50` | 16,13:1 | Lolos |
-| `fg-secondary` / `surface` | 7,58:1 | Lolos |
-| `fg-secondary` / `bg` | 7,12:1 | Lolos |
-| `fg-muted` / `surface` | 4,76:1 | Lolos |
-| `primary-600` / `surface` (tautan) | 6,84:1 | Lolos |
-| `primary-600` / `bg` | 6,43:1 | Lolos |
-| `primary-700` / `primary-100` | 7,09:1 | Lolos |
-| putih / `primary-600` (tombol) | 6,84:1 | Lolos |
-| putih / `primary-700` (hover) | 8,79:1 | Lolos |
-| putih / `primary-500` | 4,81:1 | Lolos |
-| putih / `danger-fg` (tombol danger) | 6,47:1 | Lolos |
-| putih / `danger-hover` | 8,31:1 | Lolos |
-| putih / `navy-900` | 16,52:1 | Lolos |
-| putih / `navy-800` | 13,02:1 | Lolos |
-| `primary-100` / `navy-900` (item sidebar) | 13,32:1 | Lolos |
-| `primary-100` / `navy-800` | 10,50:1 | Lolos |
-| `success-fg` / `success-bg` | 4,57:1 | Lolos (tipis) |
+| `fg` / `bg` | 17,01:1 | Lolos |
+| `fg` / `primary-50` | 16,75:1 | Lolos |
+| `fg-secondary` / `surface` | 7,63:1 | Lolos |
+| `fg-secondary` / `bg` | 7,15:1 | Lolos |
+| `fg-muted` / `surface` | 4,80:1 | Lolos |
+| putih / `primary-600` (tombol) | 5,18:1 | Lolos |
+| `primary-600` / `bg` (tautan) | 4,85:1 | Lolos |
+| putih / `primary-700` (hover) | 7,31:1 | Lolos |
+| `primary-700` / `primary-100` | 5,88:1 | Lolos |
+| putih / `ink-900` | 18,15:1 | Lolos |
+| `primary-100` / `ink-900` | 14,60:1 | Lolos |
+| `primary-500` / `ink-900` | 5,37:1 | Lolos |
 | `warning-fg` / `warning-bg` | 4,51:1 | Lolos (tipis) |
-| `danger-fg` / `danger-bg` | 5,30:1 | Lolos |
-| `neutral-fg` / `neutral-bg` | 6,15:1 | Lolos |
-| `border-strong` / `surface` (grafis) | 4,76:1 | Lolos (≥3) |
-| `primary-500` / `surface` (fokus, grafis) | 4,81:1 | Lolos (≥3) |
-| `primary-500` / `navy-900` (fokus di sidebar) | 3,44:1 | Lolos (≥3) |
+| `border-strong` / `surface` (grafis) | 4,80:1 | Lolos (≥3) |
+| `primary-500` / `surface` (fokus, grafis) | 3,38:1 | Lolos (≥3) |
 
 **Kombinasi yang TIDAK lolos, jadi dilarang:**
 
 | Teks / latar | Rasio | Aturan |
 |---|---|---|
-| `fg-muted` / `bg` | 4,47:1 | Di latar halaman, pakai `fg-secondary` |
-| `fg-muted` / `primary-50` | 4,30:1 | Di baris terpilih, pakai `fg-secondary` |
-| `fg-muted` / `neutral-bg` | 3,86:1 | Jangan dipakai |
-| `border` / `surface` | 1,23:1 | Hanya untuk pemisah dekoratif, bukan tepi input |
-| `chart-3` #D99A0B / putih | 2,45:1 | Jangan dipakai untuk teks. Sebagai seri grafik, beri label langsung atau garis tepi `fg-secondary` |
-| `chart-4` #D1603D / putih | 3,85:1 | Boleh untuk area/batang, jangan untuk teks kecil |
-| `chart-2` #0F8B8D / putih | 4,12:1 | Boleh untuk area/batang, jangan untuk teks kecil |
-
-Konsekuensinya, baris zebra memakai `bg` sehingga teks di dalam tabel hanya boleh `fg` atau
-`fg-secondary`, bukan `fg-muted`.
+| putih / `primary-500` | 3,38:1 | Hanya teks ≥24px. Tombol pakai `primary-600` |
+| putih / `accent-400`, `accent-300` | 2,35 / <2 | Jangan pernah ada teks di atasnya |
+| `fg-muted` / `bg` | 4,49:1 | Di latar halaman, pakai `fg-secondary` |
+| `border` / `surface` | <1,3:1 | Hanya pemisah dekoratif, bukan tepi input |
+| `chart-3` #FBB931 / putih | <2:1 | Seri grafik saja, beri label langsung |
 
 ## 5. Tipografi
 
@@ -138,11 +132,13 @@ Konsekuensinya, baris zebra memakai `bg` sehingga teks di dalam tabel hanya bole
 
 ## 6. Bentuk, spasi, bayangan
 
-- Radius: `rounded-sm` 4px, `rounded-md` 6px (tombol, input), `rounded-lg` 8px (kartu, tabel),
-  `rounded-full` hanya untuk badge pil. Radius lain sudah dihapus dari tema.
-- Bayangan: hanya `shadow-sm` (sangat tipis). Bayangan lain sudah dihapus dari tema.
-- Spasi kelipatan 4px (skala Tailwind bawaan: `p-1` = 4px). Lebar konten maks. 1280px
-  (`max-w-content`).
+- Radius: `rounded-sm` 6px, `rounded-md` 10px (input, tombol kotak), `rounded-lg` 16px
+  (kartu, tabel), `rounded-xl` 24px (panel besar, hero, banner ajakan), `rounded-full` (tombol
+  pil, badge, item navigasi aktif, batang grafik).
+- Tombol utama di halaman publik berbentuk pil; tombol ajakan memakai lingkaran panah di kanan.
+- Bayangan: `shadow-sm` (kartu biasa) dan `shadow-md` (kartu mengambang di hero). Tidak ada
+  bayangan lain.
+- Spasi kelipatan 4px. Lebar konten maks. 1280px (`max-w-content`).
 - Rata kiri sebagai bawaan. Rata tengah hanya untuk isi tombol.
 
 ## 7. Tata letak dan responsif (mobile-first)
@@ -151,7 +147,7 @@ Komponen `components/layout/AppShell.tsx`:
 
 | Lebar | Sidebar | Lainnya |
 |---|---|---|
-| ≥1024px | Tetap di kiri, 248px, `navy-900`, berlabel | Top bar putih 56px, border bawah |
+| ≥1024px | Tetap di kiri, 248px, putih, berlabel; item aktif pil `primary-600` | Top bar putih 56px, border bawah |
 | 768–1023px | Ikon saja, 72px, label muncul sebagai tooltip saat hover/fokus | |
 | <768px | Drawer dari tombol menu; tutup dengan Esc, tombol ×, atau klik latar | Kartu metrik 1 kolom (metrik kecil 2 kolom); tabel menjadi daftar kartu |
 
@@ -174,3 +170,15 @@ Komponen `components/layout/AppShell.tsx`:
 | `EmptyState`, `ErrorState` | Ikon kecil, judul, penjelasan, tombol tindakan / "Coba lagi" |
 
 Ikon: hanya `lucide-react`, ukuran 16–20px, selalu `aria-hidden` jika ada teks di sebelahnya.
+
+## 9. Halaman publik dan autentikasi
+
+| Rute | Halaman | Akses |
+|---|---|---|
+| `/` | Beranda: hero, fitur, ringkasan katalog agregat, tentang, alur akses | Publik |
+| `/masuk` | Masuk | Publik |
+| `/daftar` | Ajukan akun (menunggu persetujuan Admin) | Publik |
+| `/app/*` | Aplikasi internal (dashboard, dataset, audit) | Wajib login (`RequireAuth`) |
+
+Halaman publik hanya boleh menampilkan angka agregat katalog (jumlah dataset, OPD, rentang
+tahun). Skor, status, dan temuan audit per dataset hanya di `/app`.

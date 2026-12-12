@@ -37,7 +37,28 @@ apa pun ke portal.
 6. **ML katalog**: klasifikasi kategori dari judul dan deskripsi, kemiripan judul, deteksi
    nilai anomali.
 7. **Dashboard ringkasan** untuk walidata.
-8. **Login dengan 2 peran**: Admin (menjalankan sinkronisasi/audit) dan Viewer (hanya melihat).
+8. **Login dengan 2 peran**: Admin (menjalankan sinkronisasi/audit, menyetujui akun) dan Viewer
+   (hanya melihat). Pendaftaran mandiri menghasilkan akun berstatus *menunggu*; aktif setelah
+   disetujui Admin, dengan peran awal Viewer.
+9. **Beranda publik** (`/`): informasi umum dan angka agregat katalog. Data rinci dan hasil
+   audit hanya setelah login (`/app`).
+
+### Keamanan login (diterapkan di Tahap 5)
+
+- Hash kata sandi **Argon2id** (`argon2-cffi`). Kebijakan: min. 12 karakter, huruf besar,
+  huruf kecil, angka, simbol; ditolak jika ada di daftar kata sandi umum.
+- Sesi **server-side** di PostgreSQL, ID sesi acak dalam cookie `httpOnly`, `Secure`,
+  `SameSite=Strict`. Tidak ada token di `localStorage`. Kedaluwarsa idle 30 menit, absolut 8 jam.
+  Sesi dicabut saat logout, ganti kata sandi, atau akun dinonaktifkan.
+- **CSRF**: cookie `simdata_csrf` + header `X-CSRF-Token` untuk semua permintaan non-GET.
+- **Pembatasan percobaan** (tabel DB, tanpa Redis): 5 gagal per akun → kunci 15 menit;
+  batas per IP untuk `/auth/login` dan `/auth/register`.
+- Pesan galat **umum** ("Email atau kata sandi salah") agar tidak membocorkan email terdaftar.
+  Respons pendaftaran sama, baik email sudah ada maupun belum.
+- **TOTP 2FA wajib untuk Admin** (`pyotp`), opsional untuk Viewer.
+- Log audit: login berhasil/gagal, persetujuan akun, perubahan peran (tanpa menyimpan kata sandi).
+- Header keamanan (CSP, `X-Frame-Options: DENY`, `Referrer-Policy`), HTTPS saat deploy.
+- Rute `/app` dijaga di frontend **dan** setiap endpoint dijaga di backend berdasarkan peran.
 
 ## 4. Ditunda sampai magang
 
@@ -91,12 +112,14 @@ pelacakan permintaan data. Jangan dikerjakan sebelum ada keputusan baru di Log K
 
 ## 9. Status Saat Ini
 
-_Terakhir diperbarui: 2026-12-07_
+_Terakhir diperbarui: 2026-12-08_
 
 - [x] Checkpoint 1: kerangka repo, `/health`, Vite + Tailwind, commit awal
 - [x] Checkpoint 2: PROJECT.md
 - [x] Checkpoint 3: design system + `/styleguide` (`docs/DESIGN.md`)
 - [x] Checkpoint 4: skrip cek portal dibuat. **Portal tidak terjangkau** (timeout) → `docs/temuan-portal.md`
+- [x] Desain v0.2: palet Sunset, gaya kartu membulat; halaman `/`, `/masuk`, `/daftar` (UI saja, backend auth di Tahap 5)
+- [x] Auth backend awal (dipercepat dari Tahap 5): daftar, masuk, keluar, `/auth/me`, persetujuan Admin, sesi server-side, CSRF, pembatasan percobaan; halaman `/app`. DB dev SQLite (`simdata_dev.db`); belum: Alembic, PostgreSQL, TOTP Admin, log audit
 - [ ] **Berikutnya**: pastikan akses portal (browser, data seluler, ulang saat jam kerja), lalu pilih strategi Tahap 1 (A/B/C)
 
 ## 10. Log Keputusan
@@ -110,3 +133,9 @@ _Terakhir diperbarui: 2026-12-07_
 | 2026-12-07 | Lint TS memakai `oxlint` bawaan template Vite, bukan ESLint | Lebih ringan dan cepat, aturan kompatibel ESLint. Bisa diganti jika pembimbing mewajibkan ESLint |
 | 2026-12-07 | Root repo = folder `SIMDATA Pekalongan/` | Folder sudah terbuka di VS Code, tidak perlu subfolder tambahan |
 | 2026-12-07 | Tahap 1 ditunda sampai akses portal jelas | Portal tidak menjawab (port 80/443, ping) pada 2 percobaan; status CKAN belum diketahui |
+| 2026-12-08 | Design system v0.2: palet Sunset (oranye), radius hingga 24px, `shadow-md`, sidebar terang | Mengikuti referensi desain pemilik proyek. Holst (emas-cokelat) ditolak: kontras teks putih rendah dan terlalu mirip warna status "Menunggu" |
+| 2026-12-08 | Tombol memakai #C2410C, bukan #EA6113 | Teks putih di #EA6113 hanya 3,38:1 (gagal WCAG AA) |
+| 2026-12-08 | Beranda publik hanya angka agregat katalog; hasil audit hanya setelah login | Sesuai §5: hasil audit tidak dipublikasikan tanpa persetujuan instansi |
+| 2026-12-08 | Pendaftaran mandiri → status menunggu, aktif setelah disetujui Admin, peran awal Viewer | Mencegah sembarang orang mengakses data rinci |
+| 2026-12-09 | 3 peran: Admin, Pengelola Data OPD (hanya dataset unit kerjanya), Viewer. Admin memilih peran saat menyetujui; menu dan rute mengikuti peran (`frontend/src/lib/roles.ts`) | Tiap akun punya akses dan tampilan berbeda; pembatasan data per OPD diterapkan backend saat tabel dataset ada (Tahap 5) |
+| 2026-12-08 | Sesi server-side + cookie httpOnly, bukan JWT di localStorage | Bisa dicabut seketika, kebal pencurian token lewat XSS, tetap tanpa Redis |

@@ -11,26 +11,28 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* Identitas */
-  --color-navy-900: #0b1f3a;
-  --color-navy-800: #12315a;
-  --color-navy-700: #1a4480;
+  /* Identitas — palet "Sunset" (#EA6113 #F88F22 #FBB931 #FFE3B3) */
+  --color-ink-900: #1c1410; /* latar gelap hangat: footer, panel gelap */
+  --color-ink-800: #2e211a;
+  --color-ink-700: #ea6113; /* tanda merek */
+  --color-accent-400: #f88f22; /* dekoratif saja, bukan teks */
+  --color-accent-300: #fbb931; /* dekoratif saja, bukan teks */
 
-  /* Primer */
-  --color-primary-700: #174a8b;
-  --color-primary-600: #1f5aa6;
-  --color-primary-500: #2f73c4;
-  --color-primary-100: #dce8f7;
-  --color-primary-50: #eef4fb;
+  /* Primer: oranye. 500 = warna merek (grafis/teks besar), 600 = tombol & tautan */
+  --color-primary-700: #9a3412;
+  --color-primary-600: #c2410c;
+  --color-primary-500: #ea6113;
+  --color-primary-100: #ffe3b3;
+  --color-primary-50: #fff4ea;
 
-  /* Netral */
-  --color-bg: #f6f8fb;
+  /* Netral hangat */
+  --color-bg: #faf7f4;
   --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --color-border-strong: #64748b; /* garis tepi kontrol formulir, ≥3:1 */
-  --color-fg: #0f172a;
-  --color-fg-secondary: #475569;
-  --color-fg-muted: #64748b; /* hanya di atas surface putih */
+  --color-border: #ede7e1;
+  --color-border-strong: #78716c; /* garis tepi kontrol formulir, ≥3:1 */
+  --color-fg: #1c1410;
+  --color-fg-secondary: #57534e;
+  --color-fg-muted: #78716c; /* hanya di atas surface putih */
 
   /* Status */
   --color-success-fg: #15803d;
@@ -40,23 +42,23 @@
   --color-danger-fg: #b91c1c;
   --color-danger-bg: #fee2e2;
   --color-danger-hover: #991b1b;
-  --color-neutral-fg: #475569;
-  --color-neutral-bg: #e2e8f0;
+  --color-neutral-fg: #57534e;
+  --color-neutral-bg: #ede7e1;
 
   /* Grafik kategorikal (maks. 5 seri) */
-  --color-chart-1: #1f5aa6;
+  --color-chart-1: #ea6113;
   --color-chart-2: #0f8b8d;
-  --color-chart-3: #d99a0b;
-  --color-chart-4: #d1603d;
-  --color-chart-5: #64748b;
+  --color-chart-3: #fbb931;
+  --color-chart-4: #1f5aa6;
+  --color-chart-5: #78716c;
 
-  /* Grafik berurutan: rampa biru */
-  --color-seq-1: #eef4fb;
-  --color-seq-2: #b9d0ec;
-  --color-seq-3: #6f9fd6;
-  --color-seq-4: #2f73c4;
-  --color-seq-5: #174a8b;
-  --color-seq-6: #0b1f3a;
+  /* Grafik berurutan: rampa oranye */
+  --color-seq-1: #fff4ea;
+  --color-seq-2: #ffe3b3;
+  --color-seq-3: #fbb931;
+  --color-seq-4: #f88f22;
+  --color-seq-5: #ea6113;
+  --color-seq-6: #9a3412;
 
   /* Tipografi */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -77,16 +79,18 @@
   --text-2xl: 1.875rem; /* 30 */
   --text-2xl--line-height: 1.5;
 
-  /* Radius: maks. 8px, kecuali pil */
+  /* Radius: lembut seperti referensi (kartu 16px, panel besar 24px) */
   --radius-*: initial;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 
-  /* Bayangan: hanya satu, sangat tipis */
+  /* Bayangan: lembut dan rendah */
   --shadow-*: initial;
-  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.06);
+  --shadow-sm: 0 1px 2px 0 rgb(28 20 16 / 0.05);
+  --shadow-md: 0 8px 24px -8px rgb(28 20 16 / 0.12);
 
   /* Tata letak */
   --container-content: 1280px;

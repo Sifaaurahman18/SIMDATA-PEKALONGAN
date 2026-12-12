@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { Menu, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { cn } from "../../lib/cn";
 
 export interface NavItem {
@@ -29,26 +30,52 @@ function Brand({
     <div
       className={cn(
         "flex h-14 min-w-0 items-center gap-3 px-4",
-        bordered && "border-b border-navy-800",
+        bordered && "border-b border-border",
       )}
     >
+      {compact && (
+        <img
+          src="/favicon.png"
+          alt="Logo SIMDATA"
+          className="size-9 shrink-0 lg:hidden"
+        />
+      )}
       <span
-        aria-hidden
-        className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-navy-700 font-display text-sm font-bold text-white"
+        className={cn(
+          "inline-flex h-12 w-[168px] items-center justify-center",
+          compact && "hidden lg:inline-flex",
+        )}
       >
-        SD
-      </span>
-      <span
-        className={cn("leading-tight", compact && "md:sr-only lg:not-sr-only")}
-      >
-        <span className="block font-display text-sm font-bold text-white">
-          SIMDATA
-        </span>
-        <span className="block text-xs text-primary-100">
-          Kabupaten Pekalongan
-        </span>
+        <img
+          src="/simdata-pekalongan-logo.png"
+          alt="SIMDATA Kabupaten Pekalongan"
+          className="h-full w-full object-contain"
+        />
       </span>
     </div>
+  );
+}
+
+/** Rute internal ("/...") memakai Link SPA; anchor "#..." tetap <a> biasa. */
+function NavAnchor({
+  href,
+  children,
+  ...props
+}: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+  onClick?: () => void;
+  "aria-current"?: "page";
+}) {
+  return href.startsWith("/") ? (
+    <Link to={href} {...props}>
+      {children}
+    </Link>
+  ) : (
+    <a href={href} {...props}>
+      {children}
+    </a>
   );
 }
 
@@ -65,15 +92,15 @@ function NavList({
     <ul className="flex flex-col gap-1 p-3">
       {items.map(({ label, href, icon: Icon, active }) => (
         <li key={href} className="group relative">
-          <a
+          <NavAnchor
             href={href}
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium",
+              "flex min-h-11 items-center gap-3 rounded-full px-3 text-sm font-medium",
               active
-                ? "bg-navy-800 text-white"
-                : "text-primary-100 hover:bg-navy-800 hover:text-white",
+                ? "bg-primary-600 text-white"
+                : "text-fg-secondary hover:bg-primary-50 hover:text-fg",
               compact && "md:justify-center md:px-0 lg:justify-start lg:px-3",
             )}
           >
@@ -81,11 +108,11 @@ function NavList({
             <span className={cn(compact && "md:sr-only lg:not-sr-only")}>
               {label}
             </span>
-          </a>
+          </NavAnchor>
           {compact && (
             <span
               role="tooltip"
-              className="pointer-events-none absolute top-1/2 left-full z-50 ml-2 hidden -translate-y-1/2 rounded-sm bg-navy-900 px-2 py-1 text-xs whitespace-nowrap text-white group-hover:md:block group-focus-within:md:block lg:!hidden"
+              className="pointer-events-none absolute top-1/2 left-full z-50 ml-2 hidden -translate-y-1/2 rounded-sm bg-ink-900 px-2 py-1 text-xs whitespace-nowrap text-white group-hover:md:block group-focus-within:md:block lg:!hidden"
             >
               {label}
             </span>
@@ -141,7 +168,7 @@ export function AppShell({
       {/* Sidebar tetap: tablet (ikon) dan laptop (berlabel) */}
       <nav
         aria-label="Navigasi utama"
-        className="fixed inset-y-0 left-0 z-30 hidden w-[72px] flex-col bg-navy-900 md:flex lg:w-[248px]"
+        className="fixed inset-y-0 left-0 z-30 hidden w-[72px] flex-col border-r border-border bg-surface md:flex lg:w-[248px]"
       >
         <Brand compact />
         <NavList items={navItems} compact />
@@ -152,7 +179,7 @@ export function AppShell({
         <div className="fixed inset-0 z-40 md:hidden">
           <div
             aria-hidden
-            className="absolute inset-0 bg-navy-900/60"
+            className="absolute inset-0 bg-ink-900/60"
             onClick={() => setDrawerOpen(false)}
           />
           <div
@@ -160,14 +187,14 @@ export function AppShell({
             role="dialog"
             aria-modal="true"
             aria-label="Navigasi utama"
-            className="absolute inset-y-0 left-0 flex w-[248px] max-w-[85vw] flex-col bg-navy-900"
+            className="absolute inset-y-0 left-0 flex w-[248px] max-w-[85vw] flex-col bg-surface"
           >
-            <div className="flex items-center justify-between border-b border-navy-800 pr-2">
+            <div className="flex items-center justify-between border-b border-border pr-2">
               <Brand bordered={false} />
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="inline-flex size-11 items-center justify-center rounded-md text-primary-100 hover:bg-navy-800"
+                className="inline-flex size-11 items-center justify-center rounded-md text-fg-secondary hover:bg-primary-50"
                 aria-label="Tutup menu"
               >
                 <X aria-hidden className="size-5" />

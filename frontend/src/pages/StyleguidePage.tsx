@@ -41,7 +41,7 @@ const sections = [
 /* ---------- Palet ---------- */
 
 const paletteGroups: Array<{ title: string; tokens: string[] }> = [
-  { title: "Identitas", tokens: ["navy-900", "navy-800", "navy-700"] },
+  { title: "Identitas", tokens: ["ink-900", "ink-800", "ink-700"] },
   {
     title: "Primer",
     tokens: [
@@ -114,9 +114,21 @@ const contrastPairs: Array<{
   { fg: "white", bg: "primary-600", usage: "Tombol primary", min: 4.5 },
   { fg: "white", bg: "primary-700", usage: "Tombol primary (hover)", min: 4.5 },
   { fg: "white", bg: "danger-fg", usage: "Tombol danger", min: 4.5 },
-  { fg: "white", bg: "navy-900", usage: "Sidebar, item aktif", min: 4.5 },
-  { fg: "primary-100", bg: "navy-900", usage: "Sidebar, item biasa", min: 4.5 },
-  { fg: "white", bg: "navy-800", usage: "Sidebar, hover/aktif", min: 4.5 },
+  { fg: "white", bg: "ink-900", usage: "Footer, panel autentikasi", min: 4.5 },
+  {
+    fg: "primary-100",
+    bg: "ink-900",
+    usage: "Teks sekunder di panel gelap",
+    min: 4.5,
+  },
+  {
+    fg: "primary-500",
+    bg: "ink-900",
+    usage: "Aksen oranye di panel gelap",
+    min: 4.5,
+  },
+  { fg: "primary-700", bg: "primary-50", usage: "Label pil oranye", min: 4.5 },
+  { fg: "white", bg: "ink-800", usage: "Elemen di panel gelap", min: 4.5 },
   { fg: "success-fg", bg: "success-bg", usage: "Badge Mutakhir", min: 4.5 },
   { fg: "warning-fg", bg: "warning-bg", usage: "Badge Menunggu", min: 4.5 },
   { fg: "danger-fg", bg: "danger-bg", usage: "Badge Terlambat", min: 4.5 },
@@ -135,8 +147,8 @@ const contrastPairs: Array<{
   { fg: "primary-500", bg: "surface", usage: "Cincin fokus (grafis)", min: 3 },
   {
     fg: "primary-500",
-    bg: "navy-900",
-    usage: "Cincin fokus di sidebar (grafis)",
+    bg: "ink-900",
+    usage: "Cincin fokus di panel gelap (grafis)",
     min: 3,
   },
 ];
@@ -747,7 +759,7 @@ function LayoutSection() {
   const rows = [
     [
       "≥1024px (laptop)",
-      "Sidebar tetap 248px berlabel, navy-900. Top bar putih 56px dengan border bawah.",
+      "Sidebar terang 248px berlabel, item aktif berupa pil oranye. Top bar putih 56px dengan border bawah.",
     ],
     [
       "768–1023px (tablet)",

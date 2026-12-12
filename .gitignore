@@ -28,3 +28,4 @@ dist/
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+simdata_dev.db*
